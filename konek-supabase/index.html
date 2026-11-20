@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KONEK – Community Outreach Network</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap">
+<style>
+:root{--bg:#f7f5f0;--ink:#1b2a4a;--card:#fff;--line:#e6e2d8;--mut:#6b7385;--teal:#0f9488;--amber:#e8850c;--red:#d32f2f;--navy:#1b2a4a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161f;--ink:#e8ecf4;--card:#1b2130;--line:#2a3245;--mut:#9aa3b8;--navy:#0d1626}}
+:root[data-theme="dark"]{--bg:#12161f;--ink:#e8ecf4;--card:#1b2130;--line:#2a3245;--mut:#9aa3b8;--navy:#0d1626}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "DM Sans",system-ui,sans-serif}
+h1,h2,.serif{font-family:"DM Serif Display",Georgia,serif;font-weight:400;margin:0}
+header{display:flex;align-items:center;gap:10px;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700}
+.sp{flex:1}.mut{color:var(--mut);font-size:13px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 40px}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:500;background:#fde4e4;color:#b42318}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.btn.p{background:var(--teal);border-color:var(--teal);color:#fff}
+.hero{border-radius:14px;padding:22px;color:#fff;margin-bottom:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.hero h2{font-size:28px}.hero small{opacity:.8}
+.tabs{display:inline-flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:16px;flex-wrap:wrap}
+.tabs button{border:0;background:none;color:var(--mut);padding:7px 14px;border-radius:8px;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin:0 0 10px;font-size:16px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.tag{padding:2px 9px;border-radius:99px;font-size:12px;background:#fff3cd;color:#8a5a00;white-space:nowrap}
+.tag.m{background:#d5f5ef;color:#0a6b61}.tag.d{background:#dff7e4;color:#1a7a35}.tag.i{background:#dbe7ff;color:#1f4fb4}
+.stat{font:28px "DM Serif Display",serif}
+.bar{height:7px;border-radius:9px;background:var(--line);overflow:hidden;margin:4px 0 8px}.bar i{display:block;height:100%;background:var(--teal)}.bar i.lo{background:#ef5350}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}
+.role{border:1.5px solid;border-radius:14px;padding:18px 10px;text-align:center;cursor:pointer;background:var(--card);color:var(--ink);font:inherit}
+.role b{display:block;margin-top:6px}.role span{font-size:12px;color:var(--mut)}
+.al{border-left:3px solid;border-radius:8px;padding:8px 12px;margin-bottom:8px;font-size:14px}
+.al.y{background:#fff8e1;border-color:#f5b400;color:#7a5200}.al.b{background:#eaf3ff;border-color:#4a90e2;color:#1b4a8a}.al.g{background:#eaf9ee;border-color:#2e9e4f;color:#1b6b34}
+label{display:block;font-size:13px;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+footer{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.center{text-align:center}.tbl{overflow-x:auto}
+details{padding:8px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:500}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<footer class="mut"><span>KONEK · Barangay Basak Pardo, Cebu City</span><span>University of Cebu — CCS Capstone 2026</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+<script>
+const sb=supabase.createClient("https://tzdvgevrsgzigfhwypuz.supabase.co","sb_publishable_2gdrusf7Qguj09Antacizw_ojV2jMdo");
+const KEY="konek-v2", ME={get res(){return S.user&&S.user.role=="resident"?S.user.name:"Maria Santos"},get vol(){return S.user&&S.user.role=="volunteer"?S.user.name:"Juan dela Cruz"},get don(){return S.user&&S.user.role=="donor"?S.user.name:"Ana Villanueva"}};
+const today=()=>new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"});
+let db={alerts:[],requests:[],donations:[],inv:[],vols:[],stats:{},signal:"No active warning"};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let S={role:null,tab:"Overview",auth:"login",err:"",user:null};
+const short=t=>new Date(t).toLocaleDateString("en-US",{month:"short",day:"numeric"});
+const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);return m<1?"Just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" hrs ago":Math.round(m/1440)+" days ago"};
+const mail=n=>n.toLowerCase().trim().replace(/[^a-z0-9]+/g,".").replace(/^\.|\.$/g,"")+"@konek-basakpardo.com";
+async function load(){
+ const [a,r,d,i,g,p,t]=await Promise.all([sb.from("alerts").select("*").order("id",{ascending:false}),sb.from("requests").select("*").order("id"),sb.from("donations").select("*").order("id"),sb.from("inventory").select("*"),sb.from("settings").select("*").eq("key","signal"),sb.from("profiles").select("*"),sb.rpc("public_stats")]);
+ db.alerts=(a.data||[]).map(x=>({id:x.id,lvl:x.level,t:x.message,ts:ago(x.created_at)}));
+ db.requests=(r.data||[]).map(x=>({id:x.id,res:x.resident_name,item:x.item,qty:x.qty,date:short(x.created_at),st:x.status,vol:x.volunteer_name||""}));
+ db.donations=(d.data||[]).map(x=>({id:x.id,donor:x.donor_name,item:x.item,qty:x.qty,drive:x.drive,date:short(x.created_at),st:x.status}));
+ db.inv=(i.data||[]).map(x=>({n:x.item,have:x.have,need:x.need}));
+ db.signal=(g.data&&g.data[0]&&g.data[0].value)||"No active warning";
+ db.vols=(p.data||[]).filter(x=>x.role=="volunteer").map(x=>({id:x.id,n:x.name,st:x.status}));
+ db.stats=t.data||{};
+}
+async function boot(){
+ try{const {data}=await sb.auth.getSession();S.user=null;
+ if(data.session){const p=await sb.from("profiles").select("*").eq("id",data.session.user.id).single();if(p.data)S.user={id:p.data.id,name:p.data.name,role:p.data.role,purok:p.data.purok||"Basak Pardo",vid:p.data.vid}}
+ await load()}catch(e){S.err="Could not reach the database: "+e.message}
+ if(S.user&&S.role&&S.user.role!=S.role)S.err="This is a "+S.user.role+" account, not a "+S.role+" account.";
+ render()}
+async function authGo(a){const n=val("a-name").trim(),p=val("a-pin");
+ if(!n||p.length<6){S.err="Enter your name and a PIN of at least 6 digits.";return render()}
+ try{let r;
+  if(a=="register"&&S.role!="admin"){r=await sb.auth.signUp({email:mail(n),password:p});if(r.error)throw r.error;
+   if(!r.data.session)throw new Error("Email confirmation is still ON in Supabase. Turn it off.");
+   const row={id:r.data.user.id,name:n,role:S.role,purok:val("a-purok").trim()||"Basak Pardo"};
+   if(S.role=="volunteer")row.vid="VOL-2026-"+String(Math.floor(Math.random()*9000)+1000);
+   const q=await sb.from("profiles").insert(row);if(q.error)throw q.error}
+  else{r=await sb.auth.signInWithPassword({email:mail(n),password:p});if(r.error)throw r.error}
+  S.err="";await boot()}
+ catch(e){S.err=/already/i.test(e.message)?"That name is already registered. Please log in.":/invalid login/i.test(e.message)?"Name or PIN is incorrect.":e.message;render()}}
+async function mutate(a,v){let q;
+ if(a=="request"){if(!val("f-qty").trim())return alert("Please add quantity or details.");q=await sb.from("requests").insert({resident_id:S.user.id,resident_name:S.user.name,item:val("f-item"),qty:val("f-qty")});S.tab="Overview"}
+ if(a=="done")q=await sb.from("requests").update({status:"Done"}).eq("id",v);
+ if(a=="pledge"){const n=parseInt(val("f-qty"));if(!(n>0))return;q=await sb.from("donations").insert({donor_id:S.user.id,donor_name:S.user.name,item:val("f-item"),qty:n,drive:val("f-drive")});S.tab="Overview"}
+ if(a=="recv"){const d=db.donations.find(x=>x.id==v);q=await sb.from("donations").update({status:"Received"}).eq("id",v);if(!q.error){const i=db.inv.find(x=>x.n==d.item);if(i)await sb.from("inventory").update({have:i.have+d.qty}).eq("item",i.n)}}
+ if(a=="signal")q=await sb.from("settings").upsert({key:"signal",value:val("f-sig").trim()||"No active warning"});
+ if(a=="alert"){if(!val("f-msg").trim())return;q=await sb.from("alerts").insert({level:val("f-lvl"),message:val("f-msg").trim()})}
+ if(q&&q.error)alert(q.error.message);await load();render()}
+const R={resident:["Overview","Preparedness Guides","Request Aid"],volunteer:["Overview","My Tasks"],donor:["Overview","Donate"],admin:["Overview","Aid Requests","Donations","Alerts"]};
+const META={resident:["🏠","Resident","#1b2a4a,#1b2a4a"],volunteer:["🙋","Volunteer","#0f9488,#1b2a4a"],donor:["📦","Donor","#f59e0b,#c2570a"],admin:["🏛️","Barangay Admin","#1b2a4a,#1b2a4a"]};
+const tag=s=>`<span class="tag ${s=="Matched"||s=="Active"?"m":s=="Received"||s=="Done"?"d":s=="In Transit"||s=="Pledged"?"i":""}">${s}</span>`;
+const bar=(p,lo)=>`<div class="bar"><i class="${lo?"lo":""}" style="width:${Math.min(100,p)}%"></i></div>`;
+
+function landing(){
+ const U=r=>db.stats[{resident:"residents",volunteer:"volunteers",donor:"donors"}[r]]||0;
+ return `<div class="wrap center"><span class="pill">● ${esc(db.signal)} · Cebu City</span>
+ <h1 style="font-size:40px;margin:18px 0 10px">Emergency Knowledge-sharing<br>&amp;<br>Volunteer Coordination</h1>
+ <p class="mut" style="max-width:520px;margin:0 auto;font-size:16px">KONEK connects Barangay Basak Pardo residents, volunteers, and donors in one unified platform — before, during, and after disaster.</p>
+ <p class="mut" style="margin-top:28px;letter-spacing:.08em">SELECT YOUR ROLE TO CONTINUE</p>
+ <div class="roles">${Object.entries(META).map(([k,[i,n]])=>`<button class="role" data-act="role" data-v="${k}" style="border-color:${k=="resident"||k=="volunteer"?"var(--teal)":k=="donor"?"#f5b400":"var(--navy)"}"><div style="font-size:28px">${i}</div><b>${n}</b><span>${{resident:"Access guides &amp; request aid",volunteer:"Manage tasks &amp; schedule",donor:"Pledge &amp; track donations",admin:"Command &amp; coordinate"}[k]}</span></button>`).join("")}</div>
+ <div style="display:flex;justify-content:center;gap:32px;flex-wrap:wrap">${[[U("resident")+U("volunteer")+U("donor"),"Total Registered"],[U("resident"),"Registered Residents"],[U("volunteer"),"Active Volunteers"],[db.stats.fulfilled||0,"Aid Requests Fulfilled"]].map(([n,l])=>`<div><div class="stat">${n}</div><div class="mut">${l}</div></div>`).join("")}</div></div>`;
+}
+const alerts=()=>db.alerts.map(a=>`<div class="al ${a.lvl}">${esc(a.t)}<div class="mut">${a.ts}</div></div>`).join("")||`<p class="mut">No alerts right now.</p>`;
+const reqRows=l=>l.length?l.map(r=>`<div class="row"><div><b>${esc(r.item)}</b><div class="mut">${esc(r.qty)} · ${r.date}${r.vol?` · Volunteer: ${esc(r.vol)}`:""}</div></div>${tag(r.st)}</div>`).join(""):`<p class="mut">Nothing here yet.</p>`;
+const guides=[["🌀 Typhoon Preparedness","Prepare a 72-hour go-bag (water, food, meds, flashlight, documents). Charge phones, secure loose objects, and know your evacuation center."],["🌊 Flood Response","Move to higher ground early. Avoid walking through floodwater. Switch off electricity at the main if water enters your home."],["🏚️ Earthquake Safety","Drop, cover, and hold on. Stay away from windows. After shaking stops, evacuate and watch for aftershocks."],["🩺 First Aid Basics","Apply firm pressure to bleeding wounds, cool burns with clean running water, and call emergency services for serious injuries."]];
+
+function view(){
+ const r=S.role,t=S.tab,m=META[r];
+ const mine=db.requests.filter(x=>x.res==ME.res), tasks=db.requests.filter(x=>x.vol==ME.vol&&x.st=="Matched");
+ let hero,body="";
+ if(r=="resident"){hero=[`Good morning, ${esc(ME.res)}`,esc(S.user.purok)+" · Barangay Basak Pardo, Cebu City",`<div class="card" style="background:#fff2;border-color:#fff4;color:#fff"><b>Current Status</b><br>${esc(db.signal)}</div>`];
+  if(t=="Overview")body=`<div class="grid"><div class="card"><h3>Community Alerts</h3>${alerts()}</div><div class="card"><h3>My Aid Requests</h3>${reqRows(mine)}<p class="center"><a href="#" data-act="tab" data-v="Request Aid" style="color:var(--teal)">+ New Aid Request</a></p></div></div>`;
+  if(t=="Preparedness Guides")body=`<div class="card">${guides.map(g=>`<details><summary>${g[0]}</summary><p class="mut">${g[1]}</p></details>`).join("")}</div>`;
+  if(t=="Request Aid")body=`<div class="card" style="max-width:460px"><h3>New Aid Request</h3><label>What do you need?</label><select id="f-item"><option>Food Packs</option><option>Drinking Water</option><option>Medicine</option><option>Blankets</option><option>Hygiene Kit</option></select><label>Quantity / details</label><input id="f-qty" placeholder="e.g. 5 packs"><p><button class="btn p" data-act="request">Submit request</button></p></div>`;}
+ if(r=="volunteer"){const dn=db.requests.filter(x=>x.vol==ME.vol&&x.st=="Done").length;hero=[`Welcome, ${esc(ME.vol)}`,"Volunteer ID: "+esc(S.user.vid||"—"),`<div class="card" style="background:#fff2;border-color:#fff4;color:#fff"><b class="stat">${dn}</b><br>Tasks Done</div>`];
+  const list=tasks.length?tasks.map(x=>`<div class="row"><div><b>${esc(x.item)} — ${esc(x.qty)}</b><div class="mut">For: ${esc(x.res)} · ${x.date}</div></div><button class="btn p" data-act="done" data-v="${x.id}">Mark Done</button></div>`).join(""):`<p class="mut">No active assignments. Great work!</p>`;
+  if(t=="Overview")body=`<div class="grid">${[["✅",dn,"Tasks Completed"],["🙌",dn,"Residents Assisted"],["📋",tasks.length,"Active Tasks"]].map(([i,n,l])=>`<div class="card">${i}<div class="stat">${n}</div><div class="mut">${l}</div></div>`).join("")}</div><div class="card"><h3>Active Assignments</h3>${list}</div>`;
+  if(t=="My Tasks")body=`<div class="card"><h3>My Tasks</h3>${list}</div><div class="card" style="margin-top:14px"><h3>Completed</h3>${reqRows(db.requests.filter(x=>x.vol==ME.vol&&x.st=="Done"))}</div>`;}
+ if(r=="donor"){const my=db.donations.filter(d=>d.donor==ME.don),n=my.reduce((a,d)=>a+d.qty,0);hero=[`Welcome, ${esc(ME.don)}`,`Donor · ${my.length} pledges`,`<div class="card" style="background:#fff2;border-color:#fff4;color:#fff"><b class="stat">${n}</b><br>Items Donated</div>`];
+  const needs=db.inv.map(i=>`<div class="mut" style="display:flex;justify-content:space-between"><span style="color:var(--ink)">${i.n}</span><span>${i.have} / ${i.need}</span></div>${bar(i.have/i.need*100,i.have/i.need<.5)}`).join("");
+  const dl=my.map(d=>`<div class="row"><div><b>${esc(d.item)} ×${d.qty}</b><div class="mut">${esc(d.drive)} · ${d.date}</div></div>${tag(d.st)}</div>`).join("")||`<p class="mut">No donations yet.</p>`;
+  if(t=="Overview")body=`<div class="grid"><div class="card"><h3>Urgent Needs</h3><p class="mut">Stock vs. target across the barangay</p>${needs}</div><div class="card"><h3>Recent Donations</h3>${dl}</div></div>`;
+  if(t=="Donate")body=`<div class="card" style="max-width:460px"><h3>Pledge a donation</h3><label>Item</label><select id="f-item">${db.inv.map(i=>`<option>${i.n}</option>`).join("")}</select><label>Quantity</label><input id="f-qty" type="number" min="1" value="5"><label>Drive</label><select id="f-drive"><option>Typhoon Relief Drive</option><option>Post-Flood Recovery Aid</option></select><p><button class="btn p" data-act="pledge">Pledge</button></p></div><div class="card" style="margin-top:14px"><h3>My Donations</h3>${dl}</div>`;}
+ if(r=="admin"){hero=["Barangay Basak Pardo Command Center","Admin: "+esc(S.user.name)+" · Cebu City",`<div class="card" style="background:#d323;border-color:#f66;color:#fff"><b>Emergency Status</b><br>${esc(db.signal)}</div>`];
+  const open=db.requests.filter(x=>x.st!="Done"),pend=db.donations.filter(d=>d.st!="Received");
+  if(t=="Overview")body=`<div class="grid">${[["🆘",open.length,"Active Aid Requests"],["🙋",db.vols.filter(v=>v.st=="Active").length,"Active Volunteers"],["📦",pend.length,"Pending Donations"],["👥",U("resident"),"Residents Registered"]].map(([i,n,l])=>`<div class="card">${i}<div class="stat">${n}</div><div class="mut">${l}</div></div>`).join("")}</div><div class="grid"><div class="card"><h3>Recent Aid Requests</h3>${db.requests.slice(-4).reverse().map(x=>`<div class="row"><div><b>${esc(x.res)}</b><div class="mut">${esc(x.item)} · ${esc(x.qty)}</div></div>${tag(x.st)}</div>`).join("")||`<p class="mut">No requests yet.</p>`}</div><div class="card"><h3>Inventory Summary</h3>${db.inv.map(i=>`<div style="display:flex;justify-content:space-between"><span>${i.n}</span><span class="mut">${i.have} / ${i.need}</span></div>${bar(i.have/i.need*100,i.have/i.need<.5)}`).join("")}</div></div><div class="card"><h3>Volunteer Availability</h3>${db.vols.map(v=>`<div class="row"><span>${esc(v.n)}</span>${tag(v.st)}</div>`).join("")||`<p class="mut">No volunteers registered yet.</p>`}</div>`;
+  if(t=="Aid Requests")body=`<div class="card tbl"><h3>Aid Requests</h3>${db.requests.slice().reverse().map(x=>`<div class="row"><div><b>${esc(x.res)}</b><div class="mut">${esc(x.item)} · ${esc(x.qty)} · ${x.date}</div></div><div style="display:flex;gap:8px;align-items:center">${x.st=="Pending"?`<select data-assign="${x.id}" style="width:auto"><option value="">Assign volunteer…</option>${db.vols.filter(v=>v.st=="Active").map(v=>`<option>${v.n}</option>`).join("")}</select>`:x.vol?`<span class="mut">${esc(x.vol)}</span>`:""}${tag(x.st)}</div></div>`).join("")||`<p class="mut">No aid requests yet.</p>`}</div>`;
+  if(t=="Donations")body=`<div class="card"><h3>Donations</h3>${db.donations.slice().reverse().map(d=>`<div class="row"><div><b>${esc(d.item)} ×${d.qty}</b><div class="mut">${esc(d.donor)} · ${esc(d.drive)}</div></div><div style="display:flex;gap:8px;align-items:center">${d.st!="Received"?`<button class="btn" data-act="recv" data-v="${d.id}">Mark received</button>`:""}${tag(d.st)}</div></div>`).join("")||`<p class="mut">No donations yet.</p>`}</div>`;
+  if(t=="Alerts")body=`<div class="grid"><div class="card"><h3>Post community alert</h3><label>Status banner</label><input id="f-sig" value="${esc(db.signal)}"><p><button class="btn" data-act="signal">Update status</button></p><label>Message</label><textarea id="f-msg" rows="3"></textarea><label>Type</label><select id="f-lvl"><option value="y">Warning</option><option value="b">Info</option><option value="g">All clear</option></select><p><button class="btn p" data-act="alert">Publish alert</button></p></div><div class="card"><h3>Current alerts</h3>${alerts()}</div></div>`;}
+ const bg=m[2].split(",");
+ return `<header><div class="logo">K</div><b class="serif" style="font-size:18px">KONEK</b><span class="mut">| ${m[0]} ${m[1]}</span><span class="sp"></span><span class="tag">● ${esc(db.signal)}</span><button class="btn" data-act="role" data-v="">Switch Role</button>${S.user?`<button class="btn" data-act="logout">Log out</button>`:""}</header>
+ <div class="wrap"><div class="hero" style="background:linear-gradient(135deg,${bg[0]},${bg[1]})"><div><small>${m[1].toUpperCase()} PORTAL</small><h2>${hero[0]}</h2><small>${hero[1]}</small></div>${hero[2]}</div>
+ <div class="tabs">${R[r].map(x=>`<button class="${x==t?"on":""}" data-act="tab" data-v="${x}">${x}</button>`).join("")}</div>${body}</div>`;
+}
+function loginView(){const can=S.role!="admin",reg=can&&S.auth=="register";return `<header><div class="logo">K</div><b class="serif" style="font-size:18px">KONEK</b><span class="mut">| ${META[S.role][0]} ${META[S.role][1]}</span><span class="sp"></span><button class="btn" data-act="role" data-v="">Back</button></header><div class="wrap"><div class="card" style="max-width:400px;margin:30px auto"><h2 style="font-size:26px">${reg?"Create account":META[S.role][1]+" log in"}</h2><p class="mut">${{resident:"Log in to request aid and see your own requests.",volunteer:"Log in to manage your tasks.",donor:"Log in to pledge and track donations.",admin:"Barangay staff only. Accounts are issued by the barangay."}[S.role]}</p><label>Full name</label><input id="a-name" autocomplete="name">${reg&&S.role=="resident"?`<label>Purok / address</label><input id="a-purok" placeholder="e.g. Purok 4, Basak Pardo">`:""}<label>PIN (6+ digits)</label><input id="a-pin" type="password" inputmode="numeric" autocomplete="${reg?"new-password":"current-password"}">${S.err?`<p style="color:var(--red)">${S.err}</p>`:""}<p><button class="btn p" data-act="${reg?"register":"login"}">${reg?"Register":"Log in"}</button></p>${can?`<p class="mut">${reg?"Already registered?":"New here?"} <a href="#" data-act="auth" data-v="${reg?"login":"register"}" style="color:var(--teal)">${reg?"Log in":"Create an account"}</a></p>`:""}</div></div>`}
+function render(){document.getElementById("app").innerHTML=S.role&&(!S.user||S.user.role!=S.role)?loginView():S.role?view():landing();window.scrollTo(0,0)}
+const val=id=>(document.getElementById(id)||{}).value||"";
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,v=b.dataset.v;
+ if(a!="tab"&&a!="role")e.preventDefault();
+ if(a=="role"){S.role=v||null;S.tab="Overview";S.err="";S.auth="login"}
+ if(a=="auth"){S.auth=v;S.err=""}
+ if(a=="logout"){sb.auth.signOut();S.user=null;S.role=null}
+ if(a=="login"||a=="register"){authGo(a);return}
+ if(a=="tab"){e.preventDefault();S.tab=v}
+ if(["request","done","pledge","recv","signal","alert"].includes(a)){mutate(a,v);return}
+ render();
+});
+document.addEventListener("change",async e=>{const id=e.target.dataset.assign;if(!id||!e.target.value)return;const v=db.vols.find(x=>x.n==e.target.value);const q=await sb.from("requests").update({volunteer_id:v.id,volunteer_name:v.n,status:"Matched"}).eq("id",id);if(q.error)alert(q.error.message);await load();render()});
+boot();
+</script>
+</body>
+</html>
